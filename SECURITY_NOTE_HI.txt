@@ -1,0 +1,6 @@
+सुरक्षा नोट:
+- अपनी मशीन की मौजूदा .env फाइल को सुरक्षित रखें; उसमें Upstox/API secrets हो सकते हैं।
+- इस ZIP में सुरक्षा के लिए वास्तविक .env शामिल नहीं है।
+- नई मशीन पर .env.example की कॉपी बनाकर .env नाम दें और अपने निजी credentials भरें।
+- API key/secret, access token या passwords किसी को साझा न करें।
+- Paper Mode से ही पहले डेटा और signals verify करें; Real Orders बंद रखें।

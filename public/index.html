@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AJS NIFTY AI PRO — NIFTY + Stocks + MCX Commodities</title>
+<link rel="stylesheet" href="/nifty-dashboard.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">▥</span><div><b>AJS <em>NIFTY AI PRO</em></b><small>NIFTY + STOCKS + MCX COMMODITIES MARKET INTELLIGENCE</small></div></div>
+  <nav id="instrumentBar" class="instrument-bar" aria-label="Select instrument">
+    <button class="instrument-btn active" data-id="NIFTY">NIFTY 50</button>
+    <button class="instrument-btn" data-id="BANKNIFTY">BANK NIFTY</button>
+    <button class="instrument-btn" data-id="ICICIBANK">ICICI BANK</button>
+    <button class="instrument-btn" data-id="AXISBANK">AXIS BANK</button>
+    <button class="instrument-btn" data-id="HDFCBANK">HDFC BANK</button>
+    <button class="instrument-btn" data-id="RELIANCE">RELIANCE</button>
+    <button class="instrument-btn" data-id="BAJFINANCE">BAJAJ FINANCE</button>
+    <button class="instrument-btn" data-id="BHARTIARTL">BHARTI AIRTEL</button>
+    <button class="instrument-btn commodity-btn" data-id="CRUDEOIL">CRUDE OIL</button>
+    <button class="instrument-btn commodity-btn" data-id="NATURALGAS">NATURAL GAS</button>
+  </nav>
+  <div class="top-actions"><span id="feedStatus" class="status-pill warn">CONNECTING</span><span id="marketClock">--</span><button id="refreshBtn" class="btn btn-light">Refresh</button><button id="settingsBtn" class="btn btn-light">Settings</button></div>
+</header>
+<section class="market-strip-wrap" aria-label="Live market strip">
+  <div class="market-strip-head"><b>LIVE MARKET WATCH</b><span>NIFTY + STOCKS + MCX CRUDE OIL + NATURAL GAS · LIVE LTP & DAILY CHANGE</span></div>
+  <div id="marketStrip" class="market-strip">
+    <div class="market-tile neutral" data-market-id="NIFTY"><b>NIFTY 50</b><strong>WAITING</strong><small>--</small></div>
+    <div class="market-tile neutral" data-market-id="BANKNIFTY"><b>BANK NIFTY</b><strong>WAITING</strong><small>--</small></div>
+    <div class="market-tile neutral" data-market-id="ICICIBANK"><b>ICICI BANK</b><strong>WAITING</strong><small>--</small></div>
+    <div class="market-tile neutral" data-market-id="AXISBANK"><b>AXIS BANK</b><strong>WAITING</strong><small>--</small></div>
+    <div class="market-tile neutral" data-market-id="HDFCBANK"><b>HDFC BANK</b><strong>WAITING</strong><small>--</small></div>
+    <div class="market-tile neutral" data-market-id="RELIANCE"><b>RELIANCE</b><strong>WAITING</strong><small>--</small></div>
+    <div class="market-tile neutral" data-market-id="BAJFINANCE"><b>BAJAJ FINANCE</b><strong>WAITING</strong><small>--</small></div>
+    <div class="market-tile neutral" data-market-id="BHARTIARTL"><b>BHARTI AIRTEL</b><strong>WAITING</strong><small>--</small></div>
+    <div class="market-tile neutral" data-market-id="CRUDEOIL"><b>CRUDE OIL (MCX)</b><strong>WAITING</strong><small>--</small></div>
+    <div class="market-tile neutral" data-market-id="NATURALGAS"><b>NATURAL GAS (MCX)</b><strong>WAITING</strong><small>--</small></div>
+  </div>
+</section>
+<main class="wrap">
+  <div class="compact-live-panel" id="compactLivePanel">
+    <div class="compact-main">
+      <div class="compact-instrument">
+        <span class="compact-label" id="instrumentTitle">NIFTY 50 INDEX</span>
+        <strong id="niftyLtp">WAITING</strong>
+        <span id="niftyChange" class="change neutral">--</span>
+        <span id="niftyTrend" class="trend neutral">DATA WAITING</span>
+      </div>
+      <div class="compact-score call"><small id="callScoreLabel">CALL SCORE</small><strong id="callScore">--/100</strong></div>
+      <div class="compact-score put"><small id="putScoreLabel">PUT SCORE</small><strong id="putScore">--/100</strong></div>
+    </div>
+    <div class="compact-metrics">
+      <div><small>RSI (14)</small><b id="rsi">--</b></div>
+      <div><small>PCR</small><b id="pcr">--</b></div>
+      <div class="ema-signal-tile" id="emaSignalTile"><small>EMA 9 vs EMA 20 · 5M</small><b id="emaSignalArrow" class="ema-neutral">↔ NEUTRAL</b><span id="emaSignalValues">EMA 9 -- · EMA 20 --</span></div>
+      
+    </div>
+  </div>
+  <section class="panel orb-panel" id="orbPanel">
+    <div class="orb-heading"><div><div class="section-title">30-MINUTE OPENING RANGE BREAKOUT (ORB)</div><div class="subline">09:15–09:45 IST · Entry: two consecutive completed 5-minute closes beyond range + score above 50</div></div><span id="orbStatus" class="orb-status neutral">WAITING FOR RANGE</span></div>
+    <div class="orb-level-layout">
+      <div class="orb-side orb-down">
+        <div class="orb-primary-card orb-down-primary">
+          <div class="orb-level"><small>ORB LOW</small><b id="orbLow">--</b></div>
+          <div class="orb-distance"><small>DISTANCE FROM LOW</small><b id="orbDistLow">--</b></div>
+        </div>
+        <div class="orb-target-stack orb-down-targets">
+          <div class="orb-target wait" id="orbLow1">R1 · WAIT</div>
+          <div class="orb-target wait" id="orbLow2">R2 · WAIT</div>
+        </div>
+      </div>
+      <div class="orb-center"><small>LIVE LTP</small><strong id="orbCenterLtp">--</strong><span id="orbCenterChange">--</span><small id="orbWidthLabel">30-MIN RANGE WIDTH: --</small></div>
+      <div class="orb-side orb-up">
+        <div class="orb-primary-card orb-up-primary">
+          <div class="orb-level"><small>ORB HIGH</small><b id="orbHigh">--</b></div>
+          <div class="orb-distance"><small>DISTANCE FROM HIGH</small><b id="orbDistHigh">--</b></div>
+        </div>
+        <div class="orb-target-stack orb-up-targets">
+          <div class="orb-target wait" id="orbHigh1">R1 · WAIT</div>
+          <div class="orb-target wait" id="orbHigh2">R2 · WAIT</div>
+        </div>
+      </div>
+    </div>
+    <div class="orb-foot" id="orbFoot">Waiting for six completed 5-minute candles to form the 30-minute range.</div>
+  </section>
+
+  
+
+  <section class="two-col" id="optionsOiSection">
+    <article class="panel"><div class="section-title">OPEN INTEREST (NEAREST EXPIRY)</div><div class="data-pair"><span>TOTAL CALL OI · ALL STRIKES</span><b id="callOi">--</b></div><div class="data-pair"><span>TOTAL PUT OI · ALL STRIKES</span><b id="putOi">--</b></div><div class="subline" id="oiUpdated">OI snapshot: waiting · refresh every 5 minutes</div></article>
+    <article class="panel"><div class="section-title">PUT OI − CALL OI DIFFERENCE</div><div class="data-pair"><span>NET OI DIFFERENCE</span><b id="oiDifference">--</b></div><div class="data-pair"><span>INTERPRETATION</span><b id="oiDifferenceStatus">WAITING</b></div><div class="subline">Positive = Put OI higher · Negative = Call OI higher</div></article>
+  </section>
+
+  <section class="two-col" id="optionsPremiumSection">
+    <article class="panel"><div class="section-title">ATM OPTION PREMIUM</div><div class="subline">Expiry: <b id="expiry">--</b> · Strike: <b id="atmStrike">--</b></div><div class="option-pair"><div class="option-box ce"><label>CALL (CE)</label><b id="callPremium">--</b><small id="callPremiumChange">--</small></div><div class="option-box pe"><label>PUT (PE)</label><b id="putPremium">--</b><small id="putPremiumChange">--</small></div></div></article>
+    <article class="panel"><div class="section-title">PRICE RANGE — LOW / HIGH</div>
+    <div class="price-range-strip previous-range"><div class="range-title">PREVIOUS DAY <span id="prevRange">LOW -- · HIGH --</span></div><div class="range-live"><b id="prevRangeLtp">LTP --</b><strong id="prevRangePosition">WAITING FOR RANGE</strong></div></div>
+    <div class="price-range-strip today-range"><div class="range-title">TODAY <span id="todayRange">LOW -- · HIGH --</span></div><div class="range-live"><b id="todayRangeLtp">LTP --</b><strong id="todayRangePosition">WAITING FOR RANGE</strong></div></div>
+    <div class="subline" id="rangeNote">LTP position and distance from the selected range update with live market data.</div></article>
+  </section>
+
+  <section class="panel"><div class="section-title">SUPPORT & RESISTANCE (PREVIOUS DAY PIVOT)</div><div class="levels-grid" id="pivotGrid"><div><label>S3</label><b>--</b></div><div><label>S2</label><b>--</b></div><div><label>S1</label><b>--</b></div><div class="pivot"><label>PIVOT</label><b>--</b></div><div><label>R1</label><b>--</b></div><div><label>R2</label><b>--</b></div><div><label>R3</label><b>--</b></div></div></section>
+
+  <section class="panel"><div class="section-title">TECHNICAL DATA</div><div class="table-wrap"><table><thead><tr><th>INDICATOR</th><th>VALUE</th><th>STATUS</th></tr></thead><tbody id="indicatorRows"><tr><td colspan="3" class="empty">Waiting for market data…</td></tr></tbody></table></div></section>
+
+  <section class="panel" id="atmOptionChainSection"><div class="section-title" id="atmOptionChainTitle">ATM ±2 OPTION CHAIN</div><div class="subline">Nearest expiry · five strikes around ATM · OI-based support / resistance</div><div id="oiFlowStatus" class="oi-flow-status neutral">OI FLOW: WAITING FOR SNAPSHOT</div><div class="table-wrap"><table><thead><tr><th>STRIKE</th><th>CALL OI</th><th>PUT OI</th><th>SUPPORT / RESISTANCE</th></tr></thead><tbody id="strikeRows"><tr><td colspan="4" class="empty">Waiting for option chain…</td></tr></tbody></table></div></section>
+  <footer class="foot"><span id="lastUpdated">Last updated: --</span><span id="dataSource">Data source: Upstox API when connected</span><span>Scores are technical alignment, not win probability · No order placement</span></footer>
+</main>
+
+<div id="settingsModal" class="modal hidden"><div class="modal-card"><div class="modal-head"><b>Connection Settings</b><button id="closeSettings" class="icon-btn">✕</button></div><p>Paste your Upstox daily access token. It is saved on this computer by the local server and is never returned to the browser.</p><label for="upstoxToken">Upstox Access Token (local computer)</label><input id="upstoxToken" type="password" autocomplete="off" placeholder="Paste daily access token"><label for="apiKeyInput">AJS API Key (public deployment only)</label><input id="apiKeyInput" type="password" autocomplete="off" placeholder="Optional deployment key"><div class="modal-actions"><button id="removeToken" class="btn btn-danger">Remove Token</button><button id="saveToken" class="btn btn-primary">Verify & Save</button></div><div id="settingsMessage" class="settings-message">Checking connection…</div></div></div>
+<script src="/nifty-dashboard.js" defer></script>
+<script src="/mobile-pages.js" defer></script>
+</body></html>

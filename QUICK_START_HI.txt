@@ -1,0 +1,15 @@
+AJS NIFTY AI PRO — QUICK START (WINDOWS 11)
+
+1. ZIP ko ek naye folder mein extract karein.
+2. Node.js 18 ya newer install hona chahiye.
+3. START_AJS_TRADING.bat par double-click karein. Pehli baar internet se npm packages install honge.
+4. Startup script pehle JavaScript checks chalati hai, phir server start hone ka wait karti hai, uske baad browser kholti hai.
+5. Browser mein http://localhost:3000 open hoga.
+6. Settings mein Upstox daily access token paste karke Verify & Save karein.
+
+IMPORTANT:
+- Direct `npm start` tabhi chalayein jab pehle `npm ci` complete ho chuka ho.
+- Agar port 3000 kisi doosre program ne use kiya hai, AJS server window mein port error aayega. Purana AJS server band karke START_AJS_TRADING.bat dobara chalayein.
+- `.env` / token file ko overwrite na karein. ZIP mein broker credentials included nahi hain.
+- Actual live data ke liye valid Upstox token aur required market-data permissions zaroori hain.
+- Real orders disabled hain. Dashboard data display / analysis ke liye hai.
